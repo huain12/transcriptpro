@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI YouTube Summarizer — Summary, Key Points & Chapters | TranscriptPro</title>
+<meta name="description" content="Summarize any YouTube video with AI: extractive summary, key points, SEO keywords, automatic chapters, FAQs and a blog post draft, generated on your device.">
+<meta name="keywords" content="ai youtube summarizer, youtube video summary, ai summary generator, video chapters generator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://huain12.github.io/transcriptpro/summarizer.html">
+<meta name="theme-color" content="#070b1e">
+<meta name="msapplication-TileColor" content="#070b1e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TranscriptPro">
+<meta property="og:title" content="AI YouTube Summarizer — Summary, Key Points & Chapters | TranscriptPro">
+<meta property="og:description" content="Summarize any YouTube video with AI: extractive summary, key points, SEO keywords, automatic chapters, FAQs and a blog post draft, generated on your device.">
+<meta property="og:url" content="https://huain12.github.io/transcriptpro/summarizer.html">
+<meta property="og:image" content="https://huain12.github.io/transcriptpro/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI YouTube Summarizer — Summary, Key Points & Chapters | TranscriptPro">
+<meta name="twitter:description" content="Summarize any YouTube video with AI: extractive summary, key points, SEO keywords, automatic chapters, FAQs and a blog post draft, generated on your device.">
+<meta name="twitter:image" content="https://huain12.github.io/transcriptpro/og-image.png">
+<!-- Search Console / Bing: paste verification meta tags here after adding the property.
+<meta name="google-site-verification" content="PASTE_GSC_CODE">
+<meta name="msvalidate.01" content="PASTE_BING_CODE">
+-->
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="assets/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TranscriptPro", "url": "https://huain12.github.io/transcriptpro/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "description": "Turn YouTube videos into text instantly. Hindi, Urdu and English transcripts with timestamps, AI summary and downloads.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["YouTube transcript extraction", "Hindi transcript", "Urdu transcript", "English transcript", "AI video summarizer", "SRT VTT TXT DOCX download"]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><img src="favicon.svg" alt="TranscriptPro logo" width="38" height="38">Transcript<span class="grad">Pro</span></a>
+<nav class="main" aria-label="Main">
+<a href="index.html">Home</a><a href="generator.html">Transcript Generator</a><a href="summarizer.html" class=active>AI Summarizer</a><a href="translation.html">Translation</a><a href="dashboard.html">Dashboard</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<button class="btn small ghost" data-theme-toggle type="button" aria-label="Toggle light and dark mode">◐ Theme</button>
+</nav></div></header>
+<main class="wrap">
+<div class="ad-slot" aria-label="Advertisement"></div>
+
+<section class="hero"><h1>AI YouTube <span class="grad">Summarizer</span></h1>
+<p class="lead">Extract the transcript, then turn it into a summary, key points, SEO keywords, chapters, FAQs or a full blog draft.</p></section>
+
+<section class="card tool" id="tool">
+<div class="row">
+<div class="grow"><label for="urlInput">YouTube video URL</label>
+<input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></div>
+<div class="shrink"><label for="langSelect">Transcript language</label>
+<select id="langSelect">
+<option value="auto" selected>AUTO (detect)</option>
+<option value="hi">Hindi</option>
+<option value="ur">Urdu</option>
+<option value="en">English</option>
+<option value="hi-en">Hindi + English</option>
+<option value="ur-en">Urdu + English</option>
+</select></div>
+<div class="shrink" style="align-self:end"><button class="btn" id="extractBtn" type="button">Get Transcript</button></div>
+</div>
+<div id="status" class="status" role="status"></div>
+<div class="video-meta" id="videoMeta"><img id="videoThumb" alt="Video thumbnail" width="160" height="90">
+<div><h3 id="videoTitle" style="margin:0"></h3><p id="videoDur" style="color:var(--muted);margin:4px 0"></p>
+<p id="wordCount" style="color:var(--muted);margin:0"></p></div></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="toolbar">
+<label class="switch"><input type="checkbox" id="tsToggle" checked> Timestamps</label>
+<input type="text" id="searchInput" placeholder="Search transcript…" style="flex:1 1 180px;width:auto">
+<button class="btn small ghost" id="copyBtn" type="button">Copy</button>
+<button class="btn small ghost" id="editBtn" type="button">Edit Transcript</button>
+</div>
+<div id="transcriptOut"><span style="color:var(--muted)">Your transcript will appear here.</span></div>
+<textarea id="transcriptEdit" aria-label="Edit transcript"></textarea>
+<div class="toolbar">
+<span style="font-weight:700">Download:</span>
+<button class="btn small" data-download="txt" type="button">TXT</button>
+<button class="btn small" data-download="pdf" type="button">PDF</button>
+<button class="btn small" data-download="docx" type="button">DOCX</button>
+<button class="btn small" data-download="srt" type="button">SRT</button>
+<button class="btn small" data-download="vtt" type="button">VTT</button>
+</div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer">Video has no captions? Paste or upload a transcript</summary>
+<p style="color:var(--muted)">Paste text, or upload a .txt, .srt or .vtt file. The AI summary, translation and download tools work on imported text exactly the same way. Speech-to-text for caption-less videos is available through the TranscriptPro backend — see the Dashboard.</p>
+<textarea id="importText" placeholder="Paste transcript text here…" style="min-height:120px"></textarea>
+<div class="toolbar"><button class="btn small" id="importBtn" type="button">Import Text</button>
+<input type="file" id="importFile" accept=".txt,.srt,.vtt" style="width:auto"></div>
+</details>
+</section>
+
+
+<section class="card tool" style="margin-top:26px">
+<h2 style="margin-top:0">AI Tools <span class="badge">on-device</span></h2>
+<p style="color:var(--muted)">Summary, key points, SEO keywords, chapters, FAQs and a blog draft are generated on your device from the transcript above — nothing is uploaded, and nothing is invented beyond the transcript text.</p>
+<div class="tabs">
+<button class="tab" data-ai="summary" type="button">AI Summary</button>
+<button class="tab" data-ai="points" type="button">Key Points</button>
+<button class="tab" data-ai="keywords" type="button">SEO Keywords</button>
+<button class="tab" data-ai="chapters" type="button">Chapters</button>
+<button class="tab" data-ai="faq" type="button">FAQs</button>
+<button class="tab" data-ai="blog" type="button">Blog Post</button>
+</div>
+<div class="panel active"><div class="out" id="aiOut">Extract a transcript, then choose a tool.</div></div>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+
+
+<h2 class="sec">Everything you need from a video, in text</h2>
+<p class="sub">One link in. A clean, timestamped, downloadable transcript out — plus the summary, keywords and chapters you would otherwise write by hand.</p>
+<div class="grid">
+<div class="card feature"><div class="ic">🎬</div><h3>YouTube to Text</h3><p>Paste any watch, Shorts or Live URL and extract the caption track in seconds, with timestamps you can toggle on or off.</p></div>
+<div class="card feature"><div class="ic">🌐</div><h3>Hindi · Urdu · English</h3><p>Automatic language detection, manual selection, and mixed Hindi+English or Urdu+English tracks handled gracefully.</p></div>
+<div class="card feature"><div class="ic">✨</div><h3>AI Summarizer</h3><p>Summary, key points, SEO keywords, chapters, FAQs and a ready blog draft — generated on your device from the real transcript.</p></div>
+<div class="card feature"><div class="ic">⬇️</div><h3>Every Format</h3><p>Download TXT, PDF, DOCX, SRT or VTT. Copy in one click, search inside the transcript, edit before you export.</p></div>
+<div class="card feature"><div class="ic">🔒</div><h3>Private by Design</h3><p>No account needed. Transcripts and history stay in your browser unless you connect your own backend.</p></div>
+<div class="card feature"><div class="ic">📱</div><h3>Works Everywhere</h3><p>A fast, responsive workspace that feels at home on a phone on the train or a desktop in the studio.</p></div>
+</div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+
+
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq" style="max-width:820px;margin:0 auto">
+<details><summary>Is TranscriptPro free?</summary><p>Yes. Caption extraction, the on-device AI tools, translation and all download formats are free. A self-hosted backend option adds speech-to-text for videos without captions.</p></details>
+<details><summary>Which languages are supported?</summary><p>Hindi, Urdu and English, including mixed Hindi+English and Urdu+English speech, with automatic detection or manual selection.</p></details>
+<details><summary>What if a video has no captions?</summary><p>We say so honestly instead of inventing text. You can paste or upload a transcript to use every other tool, or connect the TranscriptPro backend, which transcribes the audio with speech-to-text.</p></details>
+<details><summary>Can I download subtitles?</summary><p>Yes — SRT and VTT subtitle files with accurate timestamps, plus TXT, PDF and DOCX documents.</p></details>
+<details><summary>Is my data uploaded anywhere?</summary><p>Extraction requests go to public caption services; summaries and edits happen on your device, and your history is stored only in your browser.</p></details>
+</div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TranscriptPro free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Caption extraction, on-device AI tools, translation and downloads are free."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Hindi, Urdu and English, including mixed-language speech, with automatic detection."}}, {"@type": "Question", "name": "Can I download subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, SRT and VTT subtitle files plus TXT, PDF and DOCX."}}]}</script>
+
+
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div><div class="ad-slot" aria-label="Advertisement"></div><div class="ad-slot" aria-label="Advertisement"></div></main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">TranscriptPro</a>
+<p>Turn YouTube Videos Into Text Instantly. Built for creators, students, researchers and journalists who work in Hindi, Urdu and English.</p></div>
+<div><h3>Product</h3><a href="generator.html">Transcript Generator</a><a href="summarizer.html">AI Summarizer</a><a href="translation.html">Translation</a><a href="pricing.html">Pricing</a></div>
+<div><h3>Company</h3><a href="about.html">About</a><a href="contact.html">Contact</a><a href="dashboard.html">Dashboard</a></div>
+<div><h3>Legal</h3><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+</div>
+<p style="margin-top:26px">© <span id="year">2026</span> TranscriptPro. Not affiliated with YouTube or Google. Only extract transcripts from videos you have the right to use.</p>
+</div></footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/ads.js" defer></script>
+</body></html>
